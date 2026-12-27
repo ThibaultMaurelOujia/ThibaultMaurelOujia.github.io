@@ -50,21 +50,21 @@ if (scriptToggle) {
   const visualisation = document.querySelector('a[href*="visualisation-onde-de-choc.html"]');
   const showRoman = enabled => {
     root.classList.toggle('show-quenya-roman', enabled);
-    scriptToggle.setAttribute('aria-pressed', String(enabled));
+    scriptToggle.setAttribute('aria-pressed', String(!enabled));
     if (visualisation) {
       const url = new URL(visualisation.href);
       if (enabled) {
-        url.searchParams.set('script', 'latin');
-      } else {
         url.searchParams.delete('script');
+      } else {
+        url.searchParams.set('script', 'tengwar');
       }
       visualisation.href = url.href;
     }
   };
 
-  let roman = false;
+  let roman = true;
   try {
-    roman = localStorage.getItem('quenya-script') === 'latin';
+    roman = localStorage.getItem('quenya-alphabet') !== 'tengwar';
   } catch {
     // The per-page toggle still works when storage is disabled.
   }
@@ -74,7 +74,7 @@ if (scriptToggle) {
     roman = !roman;
     showRoman(roman);
     try {
-      localStorage.setItem('quenya-script', roman ? 'latin' : 'tengwar');
+      localStorage.setItem('quenya-alphabet', roman ? 'latin' : 'tengwar');
     } catch {
       // The current page already reflects the selected script.
     }

@@ -841,3 +841,22 @@ html:not(.show-quenya-roman) .quenya-roman {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+@font-face {
+  font-family: Tangerine;
+  src: url("assets/fonts/tangerine-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.show-quenya-roman .quenya-roman {
+  font-family: Tangerine, var(--font-heading);
+  font-weight: 700;
+  font-size: 1.7em;
+  line-height: 1.1;
+}
+
+.show-quenya-roman :is(h1, h2, h3) .quenya-roman {
+  font-size: 1.16em;
+}
