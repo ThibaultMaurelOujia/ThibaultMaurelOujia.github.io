@@ -420,6 +420,29 @@ a:hover {
   line-height: 1.55;
 }
 
+.thesis-links, .research-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.thesis-links {
+  margin-top: 0.4rem;
+}
+
+.research-contents {
+  margin-top: 1.1rem;
+}
+
+.other-works .publication {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.research-note {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+
 .research > .text-link {
   margin-top: 1rem;
 }
