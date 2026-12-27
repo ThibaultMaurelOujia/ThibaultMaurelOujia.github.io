@@ -2634,30 +2634,30 @@ matchMedia(&quot;(prefers-color-scheme: dark)&quot;).addEventListener(&quot;chan
     }
   });
   channel.port1.start();
-  const english = new URLSearchParams(location.search).get("lang") === "en";
-  if (english) {
-    document.documentElement.lang = "en-GB";
-    document.title = frame.title = "One shock wave, two fronts · Profiles";
-  }
+  const locale = new URLSearchParams(location.search).get("lang");
+  const labels = [
+    ['lang="fr"', 'lang="en-GB"', "lang=\"pl\"", "lang=\"la\""],
+    ["Une onde de choc, deux fronts", "One shock wave, two fronts", "Jedna fala uderzeniowa, dwa fronty", "Una unda impulsoria, duae frontes"],
+    ["Profils", "Profiles", "Profile", "Lineae densitatis"],
+    ["Représentation", "Display mode", "Tryb wyświetlania", "Modus ostendendi"],
+    ["Par espèce", "By species", "Według składnika", "Per species"],
+    ["Mélange", "Mixture", "Mieszanina", "Mixtura"],
+    ["Espèces visibles", "Visible species", "Widoczne składniki", "Species visibiles"],
+    ["Distribution des quatre espèces de 50 à 65 micromètres. La compression de H₂ s’étend plus loin vers la droite que celle de O₂. OH et H₂O sont surtout présents à gauche.", "Distribution of the four species from 50 to 65 micrometres. The H₂ compression front extends further to the right than the O₂ front. OH and H₂O are mainly found on the left.", "Rozkład czterech składników od 50 do 65 mikrometrów. Front sprężania H₂ sięga dalej w prawo niż front O₂. OH i H₂O występują głównie po lewej.", "Distributio quattuor specierum a 50 ad 65 micrometra. Frons compressionis H₂ longius ad dextram quam frons O₂ extenditur. OH et H₂O praecipue ad sinistram inveniuntur."],
+    ["Densité pondérée par le nombre d’atomes", "Density weighted by atom count", "Gęstość ważona liczbą atomów", "Densitas numero atomorum ponderata"],
+    ["Densité pondérée", "Weighted density", "Gęstość ważona", "Densitas ponderata"],
+    ["Positions illustratives", "Illustrative positions", "Położenia schematyczne", "Situs ad illustrationem"],
+    ['"Aval"', '"Downstream"', "\"Za falą\"", "\"Post undam\""],
+    ['"Amont"', '"Upstream"', "\"Przed falą\"", "\"Ante undam\""],
+  ];
+  const locales = ["en", "pl", "la"];
+  const translation = locales.indexOf(locale) + 1;
   let srcdoc = frame.dataset.srcdoc;
-  if (english && srcdoc != null) {
-    const labels = [
-      ['lang="fr"', 'lang="en-GB"'],
-      ["Une onde de choc, deux fronts", "One shock wave, two fronts"],
-      ["Profils", "Profiles"],
-      ["Représentation", "Display mode"],
-      ["Par espèce", "By species"],
-      ["Mélange", "Mixture"],
-      ["Espèces visibles", "Visible species"],
-      ["Distribution des quatre espèces de 50 à 65 micromètres. La compression de H₂ s’étend plus loin vers la droite que celle de O₂. OH et H₂O sont surtout présents à gauche.", "Distribution of the four species from 50 to 65 micrometres. The H₂ compression front extends further to the right than the O₂ front. OH and H₂O are mainly found on the left."],
-      ["Densité pondérée par le nombre d’atomes", "Density weighted by atom count"],
-      ["Densité pondérée", "Weighted density"],
-      ["Positions illustratives", "Illustrative positions"],
-      ['"Aval"', '"Downstream"'],
-      ['"Amont"', '"Upstream"'],
-    ];
-    for (const [french, british] of labels) {
-      srcdoc = srcdoc.replaceAll(french, british);
+  if (translation && srcdoc != null) {
+    document.documentElement.lang = locale === "en" ? "en-GB" : locale;
+    document.title = frame.title = labels[1][translation] + " · " + labels[2][translation];
+    for (const row of labels) {
+      srcdoc = srcdoc.replaceAll(row[0], row[translation]);
     }
   }
   if (srcdoc == null) {

@@ -8,7 +8,7 @@ languageMenu.addEventListener('pointerenter', event => {
 });
 
 languageMenu.addEventListener('pointerleave', event => {
-  if (event.pointerType === 'mouse' && document.activeElement !== languageMenu.querySelector('.language-option')) {
+  if (event.pointerType === 'mouse' && !document.activeElement?.matches('.language-option')) {
     languageMenu.open = false;
   }
 });

@@ -196,7 +196,7 @@ a:hover {
   transform: translateY(-0.15rem) rotate(45deg);
 }
 
-.site-nav .language-option {
+.language-options {
   position: absolute;
   z-index: 5;
   inset-block-start: 100%;
@@ -206,6 +206,10 @@ a:hover {
   border-radius: 0.3rem;
   background: var(--paper-light);
   box-shadow: 0 3px 8px rgb(41 35 30 / 10%);
+}
+
+.site-nav .language-option {
+  min-width: 4rem;
 }
 
 .site-nav .language-option:hover {
