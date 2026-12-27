@@ -156,6 +156,63 @@ a:hover {
   text-decoration: none;
 }
 
+.language-menu {
+  position: relative;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.language-menu summary,
+.site-nav .language-option {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  color: var(--accent);
+}
+
+.language-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.language-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.language-flag {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.language-caret {
+  width: 0.38rem;
+  height: 0.38rem;
+  margin-inline-start: 0.1rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-0.15rem) rotate(45deg);
+}
+
+.site-nav .language-option {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  min-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  background: var(--paper-light);
+  box-shadow: 0 3px 8px rgb(41 35 30 / 10%);
+}
+
+.site-nav .language-option:hover {
+  background: var(--paper);
+  color: var(--accent-deep);
+}
+
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   color: var(--accent);

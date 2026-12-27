@@ -11,7 +11,7 @@
 </head>
 <body>
 <iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Une onde de choc, deux fronts · Profils" data-srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;html lang=&quot;fr&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
@@ -2293,7 +2293,7 @@ function paint(u){
     const w=104,h=36+visible*21,xx=x&gt;x0+L*.55?x-w-10:x+10,yy=top+8;
     c.fillStyle=makeColor(&quot;var(--popover)&quot;);c.beginPath();c.roundRect(xx,yy,w,h,7);c.fill();
     c.strokeStyle=makeColor(&quot;var(--border)&quot;);c.lineWidth=.8;c.stroke();
-    const frac=n=&gt;n.toFixed(2).replace(&quot;.&quot;,&quot;,&quot;);
+    const frac=n=&gt;n.toLocaleString(document.documentElement.lang,{minimumFractionDigits:2,maximumFractionDigits:2});
     label(&quot;z ≈ &quot;+frac(50+j/40)+&quot; µm&quot;,xx+10,yy+16,&quot;left&quot;,ink,12,560);
     let lineNo=0;
     for(let i=0;i&lt;4;i++)if(mask&amp;(1&lt;&lt;i)){
@@ -2634,7 +2634,32 @@ matchMedia(&quot;(prefers-color-scheme: dark)&quot;).addEventListener(&quot;chan
     }
   });
   channel.port1.start();
-  const srcdoc = frame.dataset.srcdoc;
+  const english = new URLSearchParams(location.search).get("lang") === "en";
+  if (english) {
+    document.documentElement.lang = "en-GB";
+    document.title = frame.title = "One shock wave, two fronts · Profiles";
+  }
+  let srcdoc = frame.dataset.srcdoc;
+  if (english && srcdoc != null) {
+    const labels = [
+      ['lang="fr"', 'lang="en-GB"'],
+      ["Une onde de choc, deux fronts", "One shock wave, two fronts"],
+      ["Profils", "Profiles"],
+      ["Représentation", "Display mode"],
+      ["Par espèce", "By species"],
+      ["Mélange", "Mixture"],
+      ["Espèces visibles", "Visible species"],
+      ["Distribution des quatre espèces de 50 à 65 micromètres. La compression de H₂ s’étend plus loin vers la droite que celle de O₂. OH et H₂O sont surtout présents à gauche.", "Distribution of the four species from 50 to 65 micrometres. The H₂ compression front extends further to the right than the O₂ front. OH and H₂O are mainly found on the left."],
+      ["Densité pondérée par le nombre d’atomes", "Density weighted by atom count"],
+      ["Densité pondérée", "Weighted density"],
+      ["Positions illustratives", "Illustrative positions"],
+      ['"Aval"', '"Downstream"'],
+      ['"Amont"', '"Upstream"'],
+    ];
+    for (const [french, british] of labels) {
+      srcdoc = srcdoc.replaceAll(french, british);
+    }
+  }
   if (srcdoc == null) {
     return;
   }
