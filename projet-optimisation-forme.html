@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Un prototype C++ qui ajuste la cambrure d’un profil NACA par méthode adjointe, avec un critère combinant portance et traînée.">
+  <title>Optimisation de forme | Thibault Maurel Oujia</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png?v=2">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="wordmark" href="index.html">Thibault Maurel Oujia</a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="projets.html">Projets</a>
+        <a href="recherche.html">Recherche</a>
+        <a href="index.html#a-propos">À propos</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">
+    <article class="page-width">
+      <header class="page-intro">
+        <a class="text-link project-back" href="projets.html"><span aria-hidden="true">←</span> Projets</a>
+        <h1>Optimisation de forme</h1>
+        <p>Comment choisir une modification du contour lorsqu’on tient compte à la fois de la portance et de la traînée&nbsp;?</p>
+      </header>
+      <div class="project-detail">
+        <figure>
+          <img class="project-result" src="assets/optimisation-forme-sillage.png" alt="Visualisation bleue de l’écoulement et des tourbillons dans le sillage d’un profil NACA" width="2980" height="982">
+          <figcaption class="project-caption">Exemple de sillage calculé autour d’un profil NACA.</figcaption>
+        </figure>
+        <div class="project-notes">
+          <h2>Choisir quoi modifier</h2>
+          <p>Un solveur d’écoulement compressible en 2D estime la portance et la traînée d’un profil NACA. Le critère favorise la portance et pénalise la traînée selon un poids réglable. La méthode adjointe estime l’effet de petits changements de la cambrure et de la position de son maximum sur ce critère.</p>
+          <h2>Ce que montre l’essai</h2>
+          <p>Le prototype ajuste ces deux paramètres et reconstruit le maillage au fil des itérations. Dans l’essai du dépôt, le profil initialement symétrique atteint une cambrure maximale de 1,55&nbsp;% de la corde, à épaisseur constante. La comparaison des contours montre cette évolution avec le solveur exploratoire.</p>
+          <div class="project-links">
+            <a class="text-link" href="https://github.com/ThibaultMaurelOujia/Optimisation2Forme" target="_blank" rel="noopener noreferrer">Code sur GitHub <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/ThibaultMaurelOujia/Optimisation2Forme/blob/main/Figures/Convergence_Evolution_Shape.png" target="_blank" rel="noopener noreferrer">Comparer les contours <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="page-width footer-inner">
+      <span>Thibault Maurel Oujia</span>
+      <nav aria-label="Profils publics">
+        <a href="https://github.com/ThibaultMaurelOujia" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://scholar.google.com/citations?user=_hYtp4IAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

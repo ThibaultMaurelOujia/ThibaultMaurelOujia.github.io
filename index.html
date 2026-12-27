@@ -14,7 +14,7 @@
     <div class="page-width header-inner">
       <a class="wordmark" href="index.html">Thibault Maurel Oujia</a>
       <nav class="site-nav" aria-label="Navigation principale">
-        <a href="#projets">Projets</a>
+        <a href="projets.html">Projets</a>
         <a href="recherche.html">Recherche</a>
         <a href="#a-propos">À propos</a>
       </nav>
@@ -26,7 +26,7 @@
         <h1 id="nom">Thibault<br>Maurel Oujia</h1>
         <p class="hero-lede">Je rassemble ici mes projets et les travaux que j’ai envie de partager. Mon parcours passe par les maths appliquées, la simulation et la mécanique des fluides.</p>
         <div class="hero-links">
-          <a class="button" href="#projets">Voir mes projets <span aria-hidden="true">↓</span></a>
+          <a class="button" href="projets.html">Voir mes projets <span aria-hidden="true">→</span></a>
           <a class="text-link" href="recherche.html">Mes travaux de recherche <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -37,36 +37,49 @@
 
     <section class="projects page-width" id="projets" aria-labelledby="titre-projets">
       <div class="section-heading">
-        <h2 id="titre-projets">Projets</h2>
+        <h2 id="titre-projets"><a class="section-title-link" href="projets.html">Projets et explorations</a></h2>
       </div>
-      <article class="featured-project">
-        <div class="project-visual" aria-hidden="true">
-          <div class="project-window">
-            <div class="window-bar">
-              <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+      <ul class="project-previews">
+        <li>
+          <a class="project-preview" href="projet-mosaic.html">
+            <div class="project-cover">
+              <img src="assets/mosaic-banner.png" alt="" width="1942" height="809" loading="lazy">
             </div>
-            <div class="window-paper">
-              <span class="window-kicker">Page d’accueil</span>
-              <span class="window-title">Thibault<br>Maurel Oujia</span>
-              <span class="window-line"></span>
-              <span class="window-line"></span>
-              <div class="window-image">
-                <img src="assets/portrait.webp" alt="" width="640" height="960" loading="lazy">
-              </div>
+            <div>
+              <h3>MOSAIC</h3>
+              <p>Estimer le mouvement d’un nuage de particules à partir d’un seul instantané.</p>
             </div>
-          </div>
-        </div>
-        <div class="project-copy">
-          <h3>Ce site, en chantier</h3>
-          <p>Je reprends mon site pour y faire une place à mes projets, tout en gardant un accès simple à mes anciens travaux.</p>
-          <a class="text-link" href="projet-site.html">Voir le projet <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
+          </a>
+        </li>
+        <li>
+          <a class="project-preview" href="projet-onde-de-choc.html">
+            <div class="project-cover">
+              <img src="assets/onde-de-choc.png" alt="" width="1942" height="809" loading="lazy">
+            </div>
+            <div>
+              <h3>Une onde de choc, deux fronts</h3>
+              <p>Comparer les fronts de l’hydrogène et de l’oxygène dans une simulation moléculaire.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-preview" href="projet-optimisation-forme.html">
+            <div class="project-cover">
+              <img src="assets/optimisation-forme-cover.png" alt="" width="1942" height="809" loading="lazy">
+            </div>
+            <div>
+              <h3>Optimisation de forme</h3>
+              <p>Ajuster la cambrure d’un profil NACA selon un compromis entre portance et traînée.</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+      <a class="text-link" href="projets.html">Voir tous les projets <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="research page-width" id="recherche" aria-labelledby="titre-recherche">
       <div class="section-heading">
-        <h2 id="titre-recherche">Recherche</h2>
+        <h2 id="titre-recherche"><a class="section-title-link" href="recherche.html">Recherche</a></h2>
         <p>Quelques articles sur la turbulence, les particules et les ondes de choc réactives.</p>
       </div>
       <ul id="publications" class="publication-list">
@@ -76,7 +89,7 @@
               <h3 lang="en">Multiscale dynamics of inertial particles in turbulence with and without the effect of gravitational settling</h3>
               <p><em>Journal of Fluid Mechanics</em></p>
             </div>
-            <a class="publication-link" href="PDF/2026_JFM_Maurel.pdf" aria-label="Lire l’article Multiscale dynamics of inertial particles in turbulence with and without the effect of gravitational settling au format PDF">PDF <span aria-hidden="true">↗</span></a>
+            <a class="publication-link" href="PDF/2026_JFM_Maurel.pdf" aria-label="Lire l’article Multiscale dynamics of inertial particles in turbulence with and without the effect of gravitational settling au format PDF" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a>
           </li>
           <li class="publication">
             <span class="publication-year">2025</span>
@@ -84,7 +97,7 @@
               <h3 lang="en">Sub-continuum structures of reactive shock waves in gaseous H<sub>2</sub>/O<sub>2</sub> mixtures</h3>
               <p><em>Physical Review Fluids</em></p>
             </div>
-            <a class="publication-link" href="PDF/2025_PRF_Maurel.pdf" aria-label="Lire l’article Sub-continuum structures of reactive shock waves in gaseous H2/O2 mixtures au format PDF">PDF <span aria-hidden="true">↗</span></a>
+            <a class="publication-link" href="PDF/2025_PRF_Maurel.pdf" aria-label="Lire l’article Sub-continuum structures of reactive shock waves in gaseous H2/O2 mixtures au format PDF" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a>
           </li>
           <li class="publication">
             <span class="publication-year">2025</span>
@@ -92,7 +105,7 @@
               <h3 lang="en">Tessellation-based analysis of impurity clustering in the edge plasma of tokamaks</h3>
               <p><em>Journal of Plasma Physics</em></p>
             </div>
-            <a class="publication-link" href="PDF/2025_JPP_Maurel.pdf" aria-label="Lire l’article Tessellation-based analysis of impurity clustering in the edge plasma of tokamaks au format PDF">PDF <span aria-hidden="true">↗</span></a>
+            <a class="publication-link" href="PDF/2025_JPP_Maurel.pdf" aria-label="Lire l’article Tessellation-based analysis of impurity clustering in the edge plasma of tokamaks au format PDF" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a>
           </li>
       </ul>
       <a class="text-link" href="recherche.html">Voir tous les travaux <span aria-hidden="true">→</span></a>
