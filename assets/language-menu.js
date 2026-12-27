@@ -33,3 +33,50 @@ document.addEventListener('keydown', event => {
     languageMenu.open = false;
   }
 });
+
+const page = new URL(location.href);
+const quenyaLink = languageMenu.querySelector('[hreflang="qya"]');
+if (document.documentElement.lang === 'en-GB' && quenyaLink && page.searchParams.get('lang') === 'elfique') {
+  const target = new URL(quenyaLink.href);
+  page.searchParams.delete('lang');
+  target.search = page.search;
+  target.hash = page.hash;
+  location.replace(target);
+}
+
+const scriptToggle = document.querySelector('.quenya-script-toggle');
+if (scriptToggle) {
+  const root = document.documentElement;
+  const visualisation = document.querySelector('a[href*="visualisation-onde-de-choc.html"]');
+  const showRoman = enabled => {
+    root.classList.toggle('show-quenya-roman', enabled);
+    scriptToggle.setAttribute('aria-pressed', String(enabled));
+    if (visualisation) {
+      const url = new URL(visualisation.href);
+      if (enabled) {
+        url.searchParams.set('script', 'latin');
+      } else {
+        url.searchParams.delete('script');
+      }
+      visualisation.href = url.href;
+    }
+  };
+
+  let roman = false;
+  try {
+    roman = localStorage.getItem('quenya-script') === 'latin';
+  } catch {
+    // The per-page toggle still works when storage is disabled.
+  }
+  showRoman(roman);
+  scriptToggle.hidden = false;
+  scriptToggle.addEventListener('click', () => {
+    roman = !roman;
+    showRoman(roman);
+    try {
+      localStorage.setItem('quenya-script', roman ? 'latin' : 'tengwar');
+    } catch {
+      // The current page already reflects the selected script.
+    }
+  });
+}

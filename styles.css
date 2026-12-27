@@ -198,6 +198,7 @@ a:hover {
 
 .language-options {
   position: absolute;
+  width: max-content;
   z-index: 5;
   inset-block-start: 100%;
   inset-inline-end: 0;
@@ -798,4 +799,45 @@ a.project-cover:focus-visible {
   .project-detail {
     grid-template-columns: 1fr;
   }
+}
+
+@font-face {
+  font-family: "Alcarin Tengwar";
+  src: url("assets/fonts/alcarin-tengwar.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+E000-E0FF;
+}
+
+.quenya-script-toggle {
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  padding: 0.22rem 0.45rem;
+  background: var(--paper-light);
+  color: var(--accent-deep);
+  font: 600 0.8rem var(--font-body);
+  cursor: pointer;
+}
+
+.quenya-script-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.tengwar-print {
+  font-family: "Alcarin Tengwar", var(--font-body);
+  font-size: 1.13em;
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+}
+
+.show-quenya-roman .tengwar-print {
+  display: none;
+}
+
+html:not(.show-quenya-roman) .quenya-roman {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
